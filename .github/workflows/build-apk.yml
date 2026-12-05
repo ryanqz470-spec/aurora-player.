@@ -1,0 +1,44 @@
+name: Gerar APK Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar arquivos
+        uses: actions/checkout@v4
+
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Preparar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Preparar Android
+        uses: android-actions/setup-android@v3
+
+      - name: Extrair projeto
+        run: |
+          mkdir projeto
+          unzip -q aurora-player-android-project.zip -d projeto
+
+      - name: Compilar APK
+        run: |
+          DIR=$(dirname "$(find projeto -name settings.gradle -print -quit)")
+          gradle -p "$DIR" assembleDebug
+
+      - name: Salvar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aurora-Player-APK
+          path: projeto/**/build/outputs/apk/debug/*.apk
