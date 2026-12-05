@@ -1,3 +1,4 @@
+
 name: Gerar APK Android
 
 on:
@@ -25,7 +26,10 @@ jobs:
           gradle-version: '8.7'
 
       - name: Preparar Android
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          accept-android-sdk-licenses: 'true'
+          log-accepted-android-sdk-licenses: 'false'
 
       - name: Extrair projeto
         run: |
